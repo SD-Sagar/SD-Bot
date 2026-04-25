@@ -1,0 +1,54 @@
+SD-Bot Installation & Deployment Guide
+======================================
+
+If you are uploading this project to GitHub, IT IS NOW 100% SAFE. 
+A `.gitignore` file has been added to the `backend` folder to ensure your `.env` file (containing your passwords and API keys) is never uploaded to the public internet.
+
+---
+
+1. LOCAL INSTALLATION
+---------------------
+To run this project on a new computer:
+
+Step 1: Clone the repository or copy the project files.
+Step 2: Install Backend Dependencies
+   cd backend
+   npm install
+
+Step 3: Setup Environment Variables
+   Inside the `backend` folder, create a file named `.env` and add the following:
+   PORT=5000
+   MONGODB_URI=your_mongodb_connection_string
+   JWT_SECRET=your_super_secret_jwt_key
+   GEMINI_API_KEY=your_google_gemini_api_key
+
+Step 4: Install Frontend Dependencies
+   cd frontend
+   npm install
+
+Step 5: Run Both Servers
+   Terminal 1 (Backend): cd backend && node server.js
+   Terminal 2 (Frontend): cd frontend && npm run dev
+
+---
+
+2. DEPLOYMENT GUIDE (Hosting Online)
+------------------------------------
+To make this accessible to the public, you need to host the Frontend and Backend separately.
+
+Part A: Deploying the Backend (Render or Heroku)
+1. Go to Render.com and link your GitHub repository.
+2. Create a "New Web Service" pointing to the `backend` folder.
+3. Build Command: `npm install`
+   Start Command: `node server.js`
+4. IMPORTANT: Under "Environment Variables" in the Render dashboard, manually paste your `MONGODB_URI`, `JWT_SECRET`, and `GEMINI_API_KEY` (since your `.env` file is safely ignored).
+5. (Optional): For profile pictures to persist online, you will eventually need to change `multer` to upload to a cloud service like AWS S3 or Cloudinary, as Render servers wipe local files on restart.
+
+Part B: Deploying the Frontend (Vercel or Netlify)
+1. Go to Vercel.com and link your GitHub repository.
+2. Import the `frontend` folder.
+3. Before deploying, you MUST change the backend URLs in the React code.
+   Currently, the code says `http://localhost:5000`. You need to replace those strings in your components (ChatWindow, AuthContext, etc.) with the live URL you get from Render (e.g., `https://sd-bot-backend.onrender.com`).
+4. Click Deploy. Vercel will automatically run `npm run build` and host your stunning UI.
+
+Congratulations, SD-Bot is now live!

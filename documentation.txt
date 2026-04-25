@@ -1,0 +1,38 @@
+SD-Bot Complete Documentation
+=============================
+
+1. Project Overview
+-------------------
+SD-Bot is a full-stack MERN (MongoDB, Express, React, Node.js) Artificial Intelligence chatbot.
+The intelligence is powered by Google's Gemini 2.5 Flash model. 
+It features a premium, Apple-inspired dark/light glassmorphism UI built with Vite, React, and Framer Motion.
+
+2. Architecture
+---------------
+Frontend (React + Vite):
+- State Management: React Context API (AuthContext for user sessions and theming).
+- Styling: Custom vanilla CSS using variables for dynamic theming (Dark/Light modes).
+- Animations: Framer Motion for buttery smooth page transitions and message bubbles.
+- Markdown: `react-markdown` and `react-syntax-highlighter` to format code perfectly.
+- Key Components:
+  * ChatWindow: Auto-resizing inputs, creativity slider (temperature), markdown rendering.
+  * Sidebar: Chat history, delete chat functionality, Settings modal toggle.
+  * SettingsModal: Allows users to update their profile picture, theme mode, and accent colors.
+
+Backend (Node.js + Express):
+- Database: MongoDB (via Mongoose) storing `User` profiles and `Chat` histories.
+- Authentication: Secure JSON Web Tokens (JWT) and Bcrypt for password hashing.
+- AI Integration: `@google/generative-ai` SDK. Communicates with Gemini securely.
+- File Uploads: Multer middleware handling local avatar uploads (stored in `/uploads`).
+- Key Routes:
+  * POST /api/auth/signup & /login : User authentication.
+  * PUT /api/auth/profile : Updates theme settings and profile pictures.
+  * GET /api/chats : Fetches all chat history for the logged-in user.
+  * POST /api/chats/:id/message : Sends user messages to Gemini, returns AI response, auto-generates titles.
+
+3. Unique Features
+------------------
+- "Background Lore": SD-Bot strictly identifies itself as being created by Sagar Dey (dev sAgar).
+- "Custom Personas": Predefined system instructions (Professional, Sarcastic Friend, Language Tutor) alter the AI's personality.
+- "Temperature Control": A slider allowing the user to dictate the randomness/creativity of the AI's responses (0.0 to 2.0).
+- "Auto Chat Titles": Uses a secondary Gemini call to automatically summarize the first message into a chat title.
