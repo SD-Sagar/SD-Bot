@@ -413,6 +413,7 @@ body {
   flex-direction: column;
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
 .chat-header {
@@ -432,11 +433,13 @@ body {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
 }
 
 .message-wrapper {
   display: flex;
   width: 100%;
+  min-width: 0;
 }
 
 .message-wrapper.user {
@@ -449,9 +452,12 @@ body {
 
 .message {
   max-width: 75%;
+  min-width: 0;
   padding: 14px 20px;
   border-radius: 18px;
   line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .message.user {
@@ -480,7 +486,8 @@ body {
 .message.model pre {
   margin: 10px 0;
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto;
+  max-width: 100%;
 }
 .message.model code {
   font-family: Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
@@ -546,4 +553,62 @@ body {
   color: var(--text-secondary);
   cursor: not-allowed;
   transform: none;
+}
+
+/* Mobile Hamburger Button */
+.hamburger-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    height: 100vh;
+    z-index: 1000;
+    background: var(--bg-color);
+    transition: left 0.3s ease;
+  }
+  .sidebar.open {
+    left: 0;
+  }
+  .mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 999;
+  }
+  .hamburger-btn {
+    display: block;
+  }
+  .chat-header {
+    padding: 0 15px;
+  }
+  .chat-header h3 {
+    font-size: 16px !important;
+  }
+  .chat-messages {
+    padding: 15px;
+  }
+  .message {
+    max-width: 90%;
+  }
+  .chat-input-container {
+    padding: 15px;
+  }
+  .auth-card {
+    padding: 20px;
+    margin: 0 15px;
+  }
 }

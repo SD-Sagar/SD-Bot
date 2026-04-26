@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { Send, Settings2, Loader2 } from 'lucide-react';
+import { Send, Settings2, Loader2, Menu } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
-const ChatWindow = ({ activeChat, fetchChats }) => {
+const ChatWindow = ({ activeChat, fetchChats, toggleSidebar }) => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -114,7 +114,10 @@ const ChatWindow = ({ activeChat, fetchChats }) => {
 
   if (!activeChat) {
     return (
-      <div className="chat-main" style={{ justifyContent: 'center', alignItems: 'center' }}>
+      <div className="chat-main" style={{ justifyContent: 'center', alignItems: 'center', position: 'relative' }}>
+        <button className="hamburger-btn" onClick={toggleSidebar} style={{ position: 'absolute', top: '20px', left: '20px' }}>
+          <Menu size={24} />
+        </button>
         <p style={{ color: 'var(--text-secondary)', fontSize: '18px' }}>Select a chat or start a new one</p>
       </div>
     );
@@ -123,7 +126,12 @@ const ChatWindow = ({ activeChat, fetchChats }) => {
   return (
     <div className="chat-main">
       <div className="chat-header glass-panel" style={{ borderTop: 'none', borderLeft: 'none', borderRight: 'none', borderRadius: 0 }}>
-        <h3 style={{ fontSize: '18px', fontWeight: 500 }}>{activeChat.title}</h3>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <button className="hamburger-btn" onClick={toggleSidebar}>
+            <Menu size={24} />
+          </button>
+          <h3 style={{ fontSize: '18px', fontWeight: 500 }}>{activeChat.title}</h3>
+        </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Creativity: {temperature}</span>

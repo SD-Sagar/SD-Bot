@@ -6,6 +6,7 @@ import axios from 'axios';
 const Dashboard = () => {
   const [chats, setChats] = useState([]);
   const [activeChat, setActiveChat] = useState(null);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   const fetchChats = async () => {
     try {
@@ -28,9 +29,15 @@ const Dashboard = () => {
       const res = await axios.post('http://localhost:5000/api/chats', { title });
       setChats([res.data, ...chats]);
       setActiveChat(res.data);
+      setIsMobileSidebarOpen(false);
     } catch (err) {
       console.error('Failed to create chat', err);
     }
+  };
+
+  const handleChatSelect = (chat) => {
+    setActiveChat(chat);
+    setIsMobileSidebarOpen(false);
   };
 
   return (
@@ -38,13 +45,16 @@ const Dashboard = () => {
       <Sidebar 
         chats={chats} 
         activeChat={activeChat} 
-        setActiveChat={setActiveChat} 
+        setActiveChat={handleChatSelect} 
         createNewChat={createNewChat} 
         fetchChats={fetchChats}
+        isOpen={isMobileSidebarOpen}
+        setIsOpen={setIsMobileSidebarOpen}
       />
       <ChatWindow 
         activeChat={activeChat} 
         fetchChats={fetchChats}
+        toggleSidebar={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
       />
     </div>
   );

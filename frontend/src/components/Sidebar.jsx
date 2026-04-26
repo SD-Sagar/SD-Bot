@@ -1,11 +1,11 @@
 import React, { useContext, useState } from 'react';
-import { PlusCircle, MessageSquare, LogOut, Trash2, Settings } from 'lucide-react';
+import { PlusCircle, MessageSquare, LogOut, Trash2, Settings, X } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import SettingsModal from './SettingsModal';
 
-const Sidebar = ({ chats, activeChat, setActiveChat, createNewChat, fetchChats }) => {
+const Sidebar = ({ chats, activeChat, setActiveChat, createNewChat, fetchChats, isOpen, setIsOpen }) => {
   const { user, logout } = useContext(AuthContext);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
@@ -23,20 +23,33 @@ const Sidebar = ({ chats, activeChat, setActiveChat, createNewChat, fetchChats }
   };
 
   return (
-    <div className="sidebar">
+    <>
+      {isOpen && <div className="mobile-overlay" onClick={() => setIsOpen(false)} />}
+      <div className={`sidebar ${isOpen ? 'open' : ''}`}>
       <div className="sidebar-header">
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <div className="bot-logo" style={{ width: '32px', height: '32px', fontSize: '16px' }}>SD</div>
           <span className="animated-title" style={{ fontSize: '22px' }}>SD-Bot</span>
         </div>
-        <button 
-          className="glass-button" 
-          onClick={() => createNewChat('New Chat')}
-          style={{ padding: '6px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-          title="New Chat"
-        >
-          <PlusCircle size={20} />
-        </button>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <button 
+            className="glass-button" 
+            onClick={() => createNewChat('New Chat')}
+            style={{ padding: '6px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            title="New Chat"
+          >
+            <PlusCircle size={20} />
+          </button>
+          {isOpen && (
+            <button 
+              className="icon-btn" 
+              onClick={() => setIsOpen(false)}
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            >
+              <X size={20} />
+            </button>
+          )}
+        </div>
       </div>
       
       <div className="chat-list">
@@ -88,7 +101,8 @@ const Sidebar = ({ chats, activeChat, setActiveChat, createNewChat, fetchChats }
       <AnimatePresence>
         {isSettingsOpen && <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />}
       </AnimatePresence>
-    </div>
+      </div>
+    </>
   );
 };
 
